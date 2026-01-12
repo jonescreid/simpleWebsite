@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Personal Values</title>
+	<style>
+		:root{--bg:#f3f4f6;--card:#ffffff;--muted:#6b7280;--accent:#0ea5a4;--ink:#0f172a}
+		body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height:1.6; background:var(--bg); color:var(--ink); margin:0; background-image: linear-gradient(135deg, rgba(14,165,164,0.04) 25%, transparent 25%), linear-gradient(315deg, rgba(14,165,164,0.03) 25%, transparent 25%), radial-gradient(circle at 10% 10%, rgba(14,165,164,0.03), transparent 18%); background-size: 80px 80px, 120px 120px, 600px 600px; background-attachment: fixed; animation: bg-move 30s linear infinite; }
+		@keyframes bg-move { 0%{background-position:0 0, 0 0, 0 0} 50%{background-position:40px 40px, -60px -40px, 80px 40px} 100%{background-position:0 0, 0 0, 0 0} }
+		[data-theme="dark"]{ --bg:#071024; --card:#0b1220; --muted:#94a3b8; --accent:#06b6d4; --ink:#e6eef6; }
+		[data-theme="dark"] .home-link{ background:#0b1722; color:var(--ink); }
+		.theme-toggle{ padding:0.5rem 0.9rem; display:inline-flex; align-items:center; gap:0.5rem; }
+		header { background:linear-gradient(90deg,#0f172a,#0b1220); color:#f8fafc; padding:2rem 1rem; text-align:center; box-shadow:0 6px 18px rgba(2,6,23,0.25); }
+		h1 { margin:0; font-size:2rem; letter-spacing:0.4px }
+		.home-link { display:inline-block; margin-top:0.8rem; background:#ffffff; color:var(--ink); padding:0.5rem 0.9rem; border-radius:8px; text-decoration:none; font-weight:700; box-shadow:0 4px 10px rgba(2,6,23,0.06); }
+		.home-link:hover { transform:translateY(-2px); transition:all .18s ease; }
+		main { max-width:1100px; margin:2rem auto; padding:1rem; }
+		h2 { color:var(--ink); margin-top:1.25rem; }
+		p { color:#374151; }
+		a { color:#065f46 }
+		.hero { width:100%; max-height:320px; object-fit:cover; border-radius:10px; margin-bottom:1rem; display:block; }
+		/* modern card layout for each prompt */
+		.card { background:var(--card); border-radius:12px; padding:1.25rem; box-shadow:0 8px 24px rgba(2,6,23,0.06); margin:1rem 0; transition:transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s ease, border-color .28s ease; }
+		.card:hover, .card:focus-within { transform:translateY(-8px); box-shadow:0 20px 40px rgba(2,6,23,0.12); }
+		.card:active{ transform:translateY(-4px) scale(.998); }
+		.card h2 { position:relative; padding-left:0.8rem; }
+		.card h2::before{ content:""; position:absolute; left:0; top:50%; transform:translateY(-50%); width:6px; height:62%; border-radius:6px; background:linear-gradient(180deg,var(--accent), #60a5fa); transition:transform .28s ease; }
+		.card:hover h2::before{ transform:translateY(-50%) scaleY(1.05); }
+		.card h3 { margin:0 0 0.5rem 0; font-size:1.05rem; color:var(--ink); }
+		.card .muted { color:var(--muted); font-size:0.95rem; margin-bottom:0.6rem }
+		.grid { display:grid; grid-template-columns:1fr; gap:1rem; }
+		@media(min-width:900px){ .grid{ grid-template-columns:repeat(2,1fr); } }
+		.small { font-size:0.95rem }
+		/* links */
+		a{ position:relative }
+		a::after{ content:""; position:absolute; left:0; bottom:-3px; height:2px; width:0; background:var(--accent); transition: width .24s ease; }
+		a:hover::after{ width:100%; }
+		/* accessible focus states */
+		:focus-visible{ outline:3px solid rgba(14,165,164,0.14); outline-offset:3px; border-radius:6px; }
+		.home-link{ transition:transform .18s ease, box-shadow .18s ease, background .18s ease }
+		.home-link:active{ transform:translateY(1px) scale(.998); }
+		.theme-toggle{ transition: transform .22s ease; }
+		.theme-toggle[aria-pressed="true"]{ transform:rotate(12deg) scale(1.02); }
+		/* hero micro-interaction */
+		.hero{ transition:transform .45s ease, box-shadow .45s ease; transform-origin:center; animation: float 6s ease-in-out infinite; }
+		.hero:hover{ transform:scale(1.02); }
+		@keyframes float{ 0%{transform:translateY(0)} 50%{transform:translateY(-6px)} 100%{transform:translateY(0)} }
+		footer { display:block; }
+		.site-footer { background:linear-gradient(90deg,#0b1220,#0f172a); color:#f8fafc; padding:1.25rem 0; margin-top:2rem; }
+		.site-footer .footer-inner { max-width:1100px; margin:0 auto; padding:0 1rem; display:flex; flex-direction:column; gap:0.6rem; align-items:center; justify-content:space-between; }
+		@media(min-width:700px){ .site-footer .footer-inner{ flex-direction:row } }
+		.site-footer .credit{ color:rgba(248,250,252,0.9); margin:0; }
+		.site-footer .footer-links{ font-size:0.95rem; }
+		.site-footer .footer-links a{ color:rgba(248,250,252,0.85); text-decoration:none; margin-left:0.6rem }
+		.site-footer .footer-links a:hover{ text-decoration:underline }
+	</style>
+</head>
+<body>
+	<header>
+		<h1>Industry</h1>
+		<div>
+			<a href="index.html" class="home-link">Back to Home</a>
+			<a href="values.html" class="home-link">Next to Values</a>
+			<button id="theme-toggle" class="home-link theme-toggle" aria-pressed="false" title="Toggle dark mode">🌙 Dark</button>
+		</div>
+	</header>
+	<main>		<!-- decorative hero: stylized bank skyline + rising chart -->
+		<svg class="hero" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a bank skyline and a rising finance chart">
+		  <defs>
+		    <linearGradient id="g1" x1="0" x2="1">
+		      <stop offset="0" stop-color="#06b6d4"/>
+		      <stop offset="1" stop-color="#0ea5a4"/>
+		    </linearGradient>
+		    <linearGradient id="g2" x1="0" x2="1">
+		      <stop offset="0" stop-color="#f97316"/>
+		      <stop offset="1" stop-color="#f59e0b"/>
+		    </linearGradient>
+		  </defs>
+		  <rect width="1200" height="320" fill="#0f172a" rx="10"/>
+		  <rect width="1200" height="320" fill="url(#g1)" opacity="0.08" rx="10"/>
+		  <!-- skyline -->
+		  <g transform="translate(120,40)" fill="#ffffff" opacity="0.92">
+		    <rect x="0" y="90" width="80" height="110" rx="6"/>
+		    <rect x="110" y="40" width="60" height="160" rx="6"/>
+		    <rect x="200" y="10" width="100" height="190" rx="6"/>
+		    <rect x="330" y="70" width="70" height="130" rx="6"/>
+		    <rect x="420" y="30" width="50" height="170" rx="6"/>
+		  </g>
+		  <!-- rising chart -->
+		  <g stroke="url(#g2)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+		    <path d="M90 220 L200 170 L320 190 L460 120 L600 140 L740 90 L900 110" opacity="0.98"/>
+		    <circle cx="90" cy="220" r="6" fill="#fff"/>
+		    <circle cx="200" cy="170" r="6" fill="#fff"/>
+		    <circle cx="320" cy="190" r="6" fill="#fff"/>
+		    <circle cx="460" cy="120" r="6" fill="#fff"/>
+		    <circle cx="600" cy="140" r="6" fill="#fff"/>
+		    <circle cx="740" cy="90" r="6" fill="#fff"/>
+		    <circle cx="900" cy="110" r="6" fill="#fff"/>
+		  </g>
+		  <text x="50%" y="86%" text-anchor="middle" font-family="Segoe UI, Tahoma, Verdana, sans-serif" font-size="20" fill="rgba(255,255,255,0.9)" font-weight="600">INVESTMENT BANKING</text>
+		</svg>
+		<div class="card">
+			<h2>Describe an industry of interest to you</h2>
+			<p class="muted small">Industry chosen: Investment Banking</p>
+			<p>The industry I am most interested in is investment banking, which is a part of the financial services sector. Investment banks help companies and governments make major financial decisions, such as raising capital, merging with or acquiring other companies, and restructuring their businesses. The industry is fast-paced and highly analytical, combining finance, strategy, and technology to support large, high-impact transactions.</p>
+		</div>
+
+		<div class="card">
+			<h2> Describe a career within this industry that interests you</h2>
+			<p>Within investment banking, I am interested in the analyst-to-associate career path, which is the most common entry route. Typically, individuals start as analysts for two to three years, where they focus on financial modeling, research, and creating presentations. After that, strong performers are promoted to associates, who take on more responsibility managing analysts, communicating with clients, and overseeing deal execution. From there, professionals can move up to vice president, director, and eventually managing director, with each level involving more leadership, client relationships, and strategic decision-making.</p>
+		</div>
+
+		<div class="card">
+			<h2> Describe an ethical issue that could arise in this career/industry</h2>
+			<p class="muted small">Ethical issue: Conflicts of interest and insider information</p>
+			<p>A widely discussed ethical issue in investment banking is insider trading, which occurs when someone uses non-public, confidential information to gain an unfair advantage in financial markets. Because bankers often have access to sensitive information about companies before it becomes public, there is always a risk that this information could be misused for personal or external gain. Insider trading undermines market fairness and damages trust in the financial system.</p>
+		</div>
+
+		<div class="card">
+			<h2> Describe how your personal values shape how you respond to the ethical issue</h2>
+			<p class="muted small">Values = Respect, Excellence, Curiosity, Selflessness</p>
+			<p>My personal values, excellence, respect, curiosity, and selflessness, would strongly shape how I respond to this ethical issue. Excellence fir me means holding myself to high professional and ethical standards, even when no one is watching. Respect involves honoring client confidentiality and the integrity of the financial markets. Curiosity pushes me to understand not just what the rules are, but why they exist, which makes me more likely to follow them thoughtfully rather than blindly. Selflessness reminds me to consider the broader impact of my actions on investors, clients, and the market, rather than prioritizing personal gain..</p>
+		</div>
+
+		<div class="card">
+			<h2>Describe cybersecurity issues that could arise in this career/industry</h2>
+			<p class="muted small">Cybersecurity risks in investment banking</p>
+			<p>Cybersecurity is a major concern in investment banking because firms handle extremely sensitive financial data, including merger details, financial statements, and client information. Cybersecurity issues that could arise include data breaches, phishing attacks targeting employees, ransomware attacks, and unauthorized access to confidential deal information. A successful cyberattack could lead to financial losses, legal consequences, and serious reputational damage for a firm.</p>
+		</div>
+
+		<div class="card">
+			<h2>Describe cybersecurity best practices within this industry</h2>
+			<p class="muted small">Recommended cybersecurity controls and practices</p>
+			<div class="grid">
+				<div>
+					<h3>Data protection</h3>
+					<p>Encrypt sensitive data at rest and in transit: classify data and enforce access controls based on least privilege.</p>
+				</div>
+				<div>
+					<h3>Access & authentication</h3>
+					<p>Use strong multi-factor authentication (MFA), role-based access, and periodic access reviews. Apply just-in-time privileges for elevated tasks.</p>
+				</div>
+				<div>
+					<h3>Endpoint & network security</h3>
+					<p>Maintain up-to-date endpoint protection, network segmentation for deal teams, and monitoring for anomalous behavior.</p>
+				</div>
+				<div>
+					<h3>People & process</h3>
+					<p>Conduct regular security awareness training (phishing simulations), enforce secure document handling, and require NDAs and least-privilege data access during M&A processes.</p>
+				</div>
+				<div>
+					<h3>Vendor risk & compliance</h3>
+					<p>Assess third-party security posture, maintain incident response plans, and ensure regulatory compliance (e.g., data protection rules) for cross-border deals.</p>
+				</div>
+				<div>
+					<h3>Incident readiness</h3>
+					<p>Prepare playbooks for breach containment, communication plans for clients and regulators, and run tabletop exercises to keep teams ready.</p>
+				</div>
+			</div>
+		</div>
+
+		<footer class="site-footer">
+			<div class="footer-inner">
+				<p class="credit">© Carson Jones | ITEC101</p>
+				<div class="footer-links">
+					<a href="index.html">Home</a>
+					<a href="values.html">Values</a>
+					<a href="industry.html">Industry</a>
+				</div>
+			</div>
+		</footer>
+	</main>
+
+<script>
+(function(){
+  const toggle = document.getElementById('theme-toggle');
+  if(!toggle) return;
+  const root = document.documentElement;
+  const stored = localStorage.getItem('theme');
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const setTheme = (t) => {
+    if(t === 'dark'){
+      root.setAttribute('data-theme','dark');
+      toggle.setAttribute('aria-pressed','true');
+      toggle.textContent = '☀️ Light';
+    } else {
+      root.removeAttribute('data-theme');
+      toggle.setAttribute('aria-pressed','false');
+      toggle.textContent = '🌙 Dark';
+    }
+  };
+  setTheme(stored || (prefersDark ? 'dark' : 'light'));
+  toggle.addEventListener('click', ()=>{
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    localStorage.setItem('theme', next);
+  });
+})();
+</script>
+
+</body>
+</html>
+
